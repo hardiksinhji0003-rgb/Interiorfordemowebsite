@@ -1,5 +1,4 @@
 import {memo, useEffect, useState} from 'react';
-import {motion} from 'motion/react';
 import {
   ExternalLink,
   Instagram,
@@ -11,6 +10,7 @@ import {
 } from 'lucide-react';
 import {FOUNDER_INFO, STUDIO_INFO} from '../data/studioData';
 import {useLanguage} from '../i18n/LanguageContext';
+import {ScrollReveal} from './ScrollReveal';
 
 export const ContactSection = memo(function ContactSection() {
   const {t} = useLanguage();
@@ -73,11 +73,9 @@ export const ContactSection = memo(function ContactSection() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left: Verified Contact Details & Direct Channels */}
-          <motion.div
-            initial={{opacity: 0, y: 20}}
-            whileInView={{opacity: 1, y: 0}}
-            viewport={{once: true, amount: 0.2}}
-            transition={{duration: 0.7, ease: [0.16, 1, 0.3, 1]}}
+          <ScrollReveal
+            variant="fade-right"
+            duration={0.75}
             className="min-w-0 lg:col-span-6"
           >
             <p className="text-xs font-medium tracking-[0.18em] text-[#C7A66B] uppercase">
@@ -189,14 +187,13 @@ export const ContactSection = memo(function ContactSection() {
                 <span>{t.contact.founderInstagramBtn}</span>
               </a>
             </div>
-          </motion.div>
+          </ScrollReveal>
 
           {/* Right: Direct WhatsApp Inquiry Form */}
-          <motion.div
-            initial={{opacity: 0, y: 20}}
-            whileInView={{opacity: 1, y: 0}}
-            viewport={{once: true, amount: 0.2}}
-            transition={{duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1]}}
+          <ScrollReveal
+            variant="fade-left"
+            delay={0.1}
+            duration={0.75}
             className="min-w-0 lg:col-span-6"
           >
             <form
@@ -329,7 +326,7 @@ export const ContactSection = memo(function ContactSection() {
                 )}
               </div>
             </form>
-          </motion.div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

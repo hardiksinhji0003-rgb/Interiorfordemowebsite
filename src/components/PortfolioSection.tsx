@@ -9,6 +9,7 @@ import {
 } from '../data/studioData';
 import {useLanguage} from '../i18n/LanguageContext';
 import {ImageWithFallback} from './ImageWithFallback';
+import {ScrollReveal} from './ScrollReveal';
 
 interface PortfolioSectionProps {
   onDiscussConcept: (conceptTitle: string) => void;
@@ -71,52 +72,56 @@ export const PortfolioSection = memo(function PortfolioSection({
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
+          <ScrollReveal variant="fade-right" duration={0.7} className="max-w-2xl">
             <p className="text-xs font-medium tracking-[0.18em] text-[#9E7B42] uppercase">
               {t.portfolio.kicker}
             </p>
             <h2 className="font-editorial text-balance mt-4 text-[clamp(1.95rem,3.3vw,3.1rem)] font-normal leading-[1.14] tracking-tight text-[#171513]">
               {t.portfolio.heading}
             </h2>
-          </div>
+          </ScrollReveal>
 
-          <p className="max-w-md text-sm leading-relaxed text-[#615B53]">
-            {t.portfolio.subtitle}
-          </p>
+          <ScrollReveal variant="fade-left" delay={0.08} duration={0.7} className="max-w-md">
+            <p className="text-sm leading-relaxed text-[#615B53]">
+              {t.portfolio.subtitle}
+            </p>
+          </ScrollReveal>
         </div>
 
         {/* Category Filter Tabs */}
-        <div
-          role="tablist"
-          aria-label={t.portfolio.kicker}
-          className="mt-10 flex flex-wrap items-center gap-2 border-b border-[#171513]/10 pb-6"
-        >
-          {PORTFOLIO_CATEGORIES.map((category) => {
-            const isActive = activeCategory === category;
-            const categoryLabel = t.portfolio.categories[category] || category;
-            return (
-              <button
-                key={category}
-                role="tab"
-                aria-selected={isActive}
-                type="button"
-                onClick={() => setActiveCategory(category)}
-                className={`min-h-[40px] max-w-full rounded-sm px-3.5 py-2 text-center text-xs font-medium tracking-wide whitespace-normal transition-colors duration-200 sm:px-4 sm:whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7B42] ${
-                  isActive
-                    ? 'bg-[#171513] text-[#F9F6F1]'
-                    : 'bg-[#F1ECE3] text-[#26221E] hover:bg-[#E5DDD0]'
-                }`}
-              >
-                {categoryLabel}
-              </button>
-            );
-          })}
-        </div>
+        <ScrollReveal variant="fade-up" delay={0.06} duration={0.6} className="mt-10">
+          <div
+            role="tablist"
+            aria-label={t.portfolio.kicker}
+            className="flex flex-wrap items-center gap-2 border-b border-[#171513]/10 pb-6"
+          >
+            {PORTFOLIO_CATEGORIES.map((category) => {
+              const isActive = activeCategory === category;
+              const categoryLabel = t.portfolio.categories[category] || category;
+              return (
+                <button
+                  key={category}
+                  role="tab"
+                  aria-selected={isActive}
+                  type="button"
+                  onClick={() => setActiveCategory(category)}
+                  className={`min-h-[40px] max-w-full rounded-sm px-3.5 py-2 text-center text-xs font-medium tracking-wide whitespace-normal transition-colors duration-200 sm:px-4 sm:whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7B42] ${
+                    isActive
+                      ? 'bg-[#171513] text-[#F9F6F1]'
+                      : 'bg-[#F1ECE3] text-[#26221E] hover:bg-[#E5DDD0]'
+                  }`}
+                >
+                  {categoryLabel}
+                </button>
+              );
+            })}
+          </div>
+        </ScrollReveal>
 
         {/* Editorial Bento / Masonry Grid */}
         <div className="mt-10 grid auto-rows-[270px] grid-cols-1 gap-6 md:grid-cols-3 lg:auto-rows-[300px]">
           <AnimatePresence mode="popLayout" initial={false}>
-            {filteredItems.map((item) => {
+            {filteredItems.map((item, index) => {
               const loc = t.portfolio.items[item.id] || item;
               const catLabel = t.portfolio.categories[item.category] || item.category;
               return (
@@ -130,12 +135,18 @@ export const PortfolioSection = memo(function PortfolioSection({
                     item.containImage ? 'bg-[#FCFBF9]' : 'bg-[#E5DDD0]'
                   } ${activeCategory === 'All' ? item.aspectClass : 'md:col-span-1 md:row-span-1'}`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedItem(item)}
-                    aria-label={loc.title}
-                    className="relative block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7B42]"
+                  <ScrollReveal
+                    variant="zoom-in"
+                    duration={0.65}
+                    delay={(index % 3) * 0.08}
+                    className="h-full w-full"
                   >
+                    <button
+                      type="button"
+                      onClick={() => setSelectedItem(item)}
+                      aria-label={loc.title}
+                      className="relative block h-full w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7B42]"
+                    >
                     <ImageWithFallback
                       src={item.image}
                       alt={`${loc.title} — ${loc.badgeLabel}`}
@@ -174,7 +185,8 @@ export const PortfolioSection = memo(function PortfolioSection({
                         {loc.title}
                       </h3>
                     </div>
-                  </button>
+                    </button>
+                  </ScrollReveal>
                 </motion.article>
               );
             })}

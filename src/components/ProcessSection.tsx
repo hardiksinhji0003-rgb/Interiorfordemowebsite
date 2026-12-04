@@ -1,5 +1,4 @@
 import {memo} from 'react';
-import {motion} from 'motion/react';
 import {
   Box,
   Compass,
@@ -11,6 +10,7 @@ import {
 import {USER_STUDIO_MEDIA} from '../data/studioData';
 import {useLanguage} from '../i18n/LanguageContext';
 import {ImageWithFallback} from './ImageWithFallback';
+import {ScrollReveal} from './ScrollReveal';
 
 const PROCESS_ICONS = [
   MessageSquare,
@@ -31,18 +31,20 @@ export const ProcessSection = memo(function ProcessSection() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-6 border-b border-[#171513]/12 pb-10 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
+          <ScrollReveal variant="fade-right" duration={0.7} className="max-w-2xl">
             <p className="text-xs font-medium tracking-[0.18em] text-[#9E7B42] uppercase">
               {t.process.kicker}
             </p>
             <h2 className="font-editorial text-balance mt-4 text-[clamp(1.95rem,3.3vw,3.1rem)] font-normal leading-[1.14] tracking-tight text-[#171513]">
               {t.process.heading}
             </h2>
-          </div>
+          </ScrollReveal>
 
-          <p className="max-w-md text-sm leading-relaxed text-[#615B53]">
-            {t.process.subtitle}
-          </p>
+          <ScrollReveal variant="fade-left" delay={0.08} duration={0.7} className="max-w-md">
+            <p className="text-sm leading-relaxed text-[#615B53]">
+              {t.process.subtitle}
+            </p>
+          </ScrollReveal>
         </div>
 
         <div className="mt-14 grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12">
@@ -51,16 +53,12 @@ export const ProcessSection = memo(function ProcessSection() {
             {t.process.steps.map((step, index) => {
               const Icon = PROCESS_ICONS[index] || Compass;
               return (
-                <motion.article
+                <ScrollReveal
                   key={step.number}
-                  initial={{opacity: 0, y: 20}}
-                  whileInView={{opacity: 1, y: 0}}
-                  viewport={{once: true, amount: 0.2}}
-                  transition={{
-                    duration: 0.6,
-                    delay: index * 0.05,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
+                  as="article"
+                  variant="fade-up"
+                  duration={0.6}
+                  delay={(index % 2) * 0.08 + Math.floor(index / 2) * 0.04}
                   className="flex flex-col justify-between border-t border-[#171513]/15 pt-6"
                 >
                   <div>
@@ -79,17 +77,16 @@ export const ProcessSection = memo(function ProcessSection() {
                       {step.description}
                     </p>
                   </div>
-                </motion.article>
+                </ScrollReveal>
               );
             })}
           </div>
 
           {/* Right: Exploded Multi-Level Architectural Planning Study */}
-          <motion.div
-            initial={{opacity: 0, y: 20}}
-            whileInView={{opacity: 1, y: 0}}
-            viewport={{once: true, amount: 0.2}}
-            transition={{duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1]}}
+          <ScrollReveal
+            variant="fade-left"
+            delay={0.12}
+            duration={0.75}
             className="flex flex-col justify-between rounded-sm border border-[#171513]/12 bg-[#FCFBF9] p-6 lg:col-span-4"
           >
             <div>
@@ -116,7 +113,7 @@ export const ProcessSection = memo(function ProcessSection() {
             <p className="border-t border-[#171513]/10 pt-4 text-xs leading-relaxed text-[#615B53]">
               {t.process.axonometricCaption}
             </p>
-          </motion.div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

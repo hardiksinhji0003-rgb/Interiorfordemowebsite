@@ -1,9 +1,9 @@
 import {memo} from 'react';
-import {motion} from 'motion/react';
 import {ArrowUpRight} from 'lucide-react';
 import {STUDIO_SERVICES} from '../data/studioData';
 import {useLanguage} from '../i18n/LanguageContext';
 import {ImageWithFallback} from './ImageWithFallback';
+import {ScrollReveal} from './ScrollReveal';
 
 interface ServicesSectionProps {
   onSelectService: (serviceTitle: string) => void;
@@ -24,18 +24,25 @@ export const ServicesSection = memo(function ServicesSection({
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Section Heading */}
         <div className="flex flex-col justify-between gap-6 border-b border-[#171513]/12 pb-10 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
+          <ScrollReveal variant="fade-right" duration={0.7} className="max-w-2xl">
             <p className="text-xs font-medium tracking-[0.18em] text-[#9E7B42] uppercase">
               {t.services.kicker}
             </p>
             <h2 className="font-editorial text-balance mt-4 text-[clamp(1.95rem,3.3vw,3.1rem)] font-normal leading-[1.14] tracking-tight text-[#171513]">
               {t.services.heading}
             </h2>
-          </div>
+          </ScrollReveal>
 
-          <p className="max-w-md text-sm leading-relaxed text-[#615B53]">
-            {t.services.subtitle}
-          </p>
+          <ScrollReveal
+            variant="fade-left"
+            delay={0.08}
+            duration={0.7}
+            className="max-w-md"
+          >
+            <p className="text-sm leading-relaxed text-[#615B53]">
+              {t.services.subtitle}
+            </p>
+          </ScrollReveal>
         </div>
 
         {/* Visual Featured Service Cards */}
@@ -43,16 +50,12 @@ export const ServicesSection = memo(function ServicesSection({
           {featuredServices.map((service, index) => {
             const loc = t.services.items[service.id] || service;
             return (
-              <motion.article
+              <ScrollReveal
                 key={service.id}
-                initial={{opacity: 0, y: 20}}
-                whileInView={{opacity: 1, y: 0}}
-                viewport={{once: true, amount: 0.15}}
-                transition={{
-                  duration: 0.65,
-                  delay: (index % 3) * 0.06,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
+                as="article"
+                variant="zoom-in"
+                duration={0.65}
+                delay={(index % 3) * 0.08}
                 className="group flex flex-col overflow-hidden rounded-sm border border-[#171513]/10 bg-[#F9F6F1] transition-transform duration-300 hover:-translate-y-1"
               >
                 {service.image && (
@@ -106,7 +109,7 @@ export const ServicesSection = memo(function ServicesSection({
                     </button>
                   </div>
                 </div>
-              </motion.article>
+              </ScrollReveal>
             );
           })}
         </div>
@@ -116,16 +119,12 @@ export const ServicesSection = memo(function ServicesSection({
           {editorialServices.map((service, index) => {
             const loc = t.services.items[service.id] || service;
             return (
-              <motion.article
+              <ScrollReveal
                 key={service.id}
-                initial={{opacity: 0, y: 18}}
-                whileInView={{opacity: 1, y: 0}}
-                viewport={{once: true, amount: 0.15}}
-                transition={{
-                  duration: 0.55,
-                  delay: (index % 3) * 0.05,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
+                as="article"
+                variant="fade-up"
+                duration={0.6}
+                delay={(index % 3) * 0.07}
                 className="group flex flex-col justify-between rounded-sm border border-[#171513]/10 bg-[#F9F6F1] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9E7B42]/50 sm:p-7"
               >
                 <div className="min-w-0">
@@ -156,7 +155,7 @@ export const ServicesSection = memo(function ServicesSection({
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
-              </motion.article>
+              </ScrollReveal>
             );
           })}
         </div>

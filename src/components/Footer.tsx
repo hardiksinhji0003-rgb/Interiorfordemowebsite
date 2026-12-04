@@ -1,13 +1,14 @@
 import {memo} from 'react';
 import {STUDIO_INFO} from '../data/studioData';
 import {useLanguage} from '../i18n/LanguageContext';
+import {ScrollReveal} from './ScrollReveal';
 
 export const Footer = memo(function Footer() {
   const {t} = useLanguage();
 
   return (
     <footer className="border-t border-[#F9F6F1]/10 bg-[#0B0A09] pt-12 pb-22 text-[#B8B0A4] sm:py-12">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      <ScrollReveal variant="fade-up" duration={0.65} className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col justify-between gap-8 border-b border-[#F9F6F1]/10 pb-10 md:flex-row md:items-end">
           <div className="max-w-md">
             <a
@@ -63,7 +64,7 @@ export const Footer = memo(function Footer() {
             {t.footer.hoursSummary} · {STUDIO_INFO.phoneDisplay}
           </p>
         </div>
-      </div>
+      </ScrollReveal>
     </footer>
   );
 });

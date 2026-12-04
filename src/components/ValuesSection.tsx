@@ -1,6 +1,6 @@
 import {memo} from 'react';
-import {motion} from 'motion/react';
 import {useLanguage} from '../i18n/LanguageContext';
+import {ScrollReveal} from './ScrollReveal';
 
 export const ValuesSection = memo(function ValuesSection() {
   const {t} = useLanguage();
@@ -9,7 +9,7 @@ export const ValuesSection = memo(function ValuesSection() {
     <section className="section-cv border-b border-[#171513]/10 bg-[#F9F6F1] py-20 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
+          <ScrollReveal variant="fade-right" duration={0.7} className="lg:col-span-5">
             <p className="text-xs font-medium tracking-[0.18em] text-[#9E7B42] uppercase">
               {t.values.kicker}
             </p>
@@ -19,20 +19,15 @@ export const ValuesSection = memo(function ValuesSection() {
             <p className="mt-5 text-base leading-relaxed text-[#615B53]">
               {t.values.subtitle}
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
             {t.values.items.map((value, index) => (
-              <motion.div
+              <ScrollReveal
                 key={value.number}
-                initial={{opacity: 0, y: 18}}
-                whileInView={{opacity: 1, y: 0}}
-                viewport={{once: true, amount: 0.2}}
-                transition={{
-                  duration: 0.55,
-                  delay: (index % 2) * 0.06,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
+                variant="fade-up"
+                duration={0.6}
+                delay={(index % 2) * 0.08}
                 className="rounded-sm border border-[#171513]/10 bg-[#F1ECE3]/45 p-6 transition-colors duration-200 hover:border-[#9E7B42]/50"
               >
                 <span className="tabular-nums text-xs font-semibold tracking-[0.16em] text-[#9E7B42]">
@@ -44,7 +39,7 @@ export const ValuesSection = memo(function ValuesSection() {
                 <p className="mt-2.5 text-sm leading-relaxed text-[#615B53]">
                   {value.description}
                 </p>
-              </motion.div>
+              </ScrollReveal>
             ))}
           </div>
         </div>

@@ -1,9 +1,9 @@
 import {memo, type CSSProperties} from 'react';
-import {motion} from 'motion/react';
 import {ArrowUpRight, Instagram, MessageCircle, Phone} from 'lucide-react';
 import {FOUNDER_INFO, STUDIO_ATELIER_GALLERY} from '../data/studioData';
 import {useLanguage} from '../i18n/LanguageContext';
 import {ImageWithFallback} from './ImageWithFallback';
+import {ScrollReveal} from './ScrollReveal';
 
 export const AboutSection = memo(function AboutSection() {
   const {t} = useLanguage();
@@ -16,11 +16,9 @@ export const AboutSection = memo(function AboutSection() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left: Editorial Storytelling */}
-          <motion.div
-            initial={{opacity: 0, y: 24}}
-            whileInView={{opacity: 1, y: 0}}
-            viewport={{once: true, amount: 0.25}}
-            transition={{duration: 0.75, ease: [0.16, 1, 0.3, 1]}}
+          <ScrollReveal
+            variant="fade-right"
+            duration={0.75}
             className="flex flex-col justify-between lg:col-span-5"
           >
             <div>
@@ -53,14 +51,13 @@ export const AboutSection = memo(function AboutSection() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </ScrollReveal>
 
           {/* Right: Real Studio Photographs Bento Grid with staggered gentle float */}
-          <motion.div
-            initial={{opacity: 0, y: 24}}
-            whileInView={{opacity: 1, y: 0}}
-            viewport={{once: true, amount: 0.2}}
-            transition={{duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1]}}
+          <ScrollReveal
+            variant="fade-left"
+            delay={0.1}
+            duration={0.8}
             className="lg:col-span-7"
           >
             <div className="grid auto-rows-[210px] grid-cols-1 gap-5 sm:grid-cols-3 sm:auto-rows-[230px]">
@@ -103,20 +100,18 @@ export const AboutSection = memo(function AboutSection() {
                 );
               })}
             </div>
-          </motion.div>
+          </ScrollReveal>
         </div>
 
         {/* Founder & Studio Leadership */}
-        <motion.div
-          initial={{opacity: 0, y: 24}}
-          whileInView={{opacity: 1, y: 0}}
-          viewport={{once: true, amount: 0.2}}
-          transition={{duration: 0.75, ease: [0.16, 1, 0.3, 1]}}
-          className="mt-16 border-t border-[#171513]/12 pt-14 lg:mt-24 lg:pt-16"
-        >
+        <div className="mt-16 border-t border-[#171513]/12 pt-14 lg:mt-24 lg:pt-16">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
             {/* Founder Portrait with Architectural Matte Frame */}
-            <div className="mx-auto w-full max-w-[400px] lg:col-span-5 lg:max-w-none">
+            <ScrollReveal
+              variant="zoom-in"
+              duration={0.75}
+              className="mx-auto w-full max-w-[400px] lg:col-span-5 lg:max-w-none"
+            >
               <div className="overflow-hidden rounded-sm border border-[#171513]/12 bg-[#F1ECE3] p-2.5 shadow-[0_14px_34px_rgba(23,21,19,0.08)] sm:p-3">
                 <div className="relative aspect-square w-full overflow-hidden rounded-[2px] bg-[#E5DDD0]">
                   <ImageWithFallback
@@ -129,10 +124,15 @@ export const AboutSection = memo(function AboutSection() {
                   />
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Founder Narrative & Direct Channels */}
-            <div className="min-w-0 lg:col-span-7">
+            <ScrollReveal
+              variant="fade-left"
+              delay={0.1}
+              duration={0.75}
+              className="min-w-0 lg:col-span-7"
+            >
               <p className="text-xs font-medium tracking-[0.18em] text-[#9E7B42] uppercase">
                 {t.founder.kicker}
               </p>
@@ -195,9 +195,9 @@ export const AboutSection = memo(function AboutSection() {
                   </a>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

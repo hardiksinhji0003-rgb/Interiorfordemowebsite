@@ -1,5 +1,4 @@
 import {memo, useEffect, useMemo, useState} from 'react';
-import {motion} from 'motion/react';
 import {Calendar, Clock, ExternalLink, MessageCircle} from 'lucide-react';
 import {
   STUDIO_HOURS,
@@ -7,6 +6,7 @@ import {
   SUGGESTED_TIME_SLOTS,
 } from '../data/studioData';
 import {useLanguage} from '../i18n/LanguageContext';
+import {ScrollReveal} from './ScrollReveal';
 
 interface ConsultationSectionProps {
   preselectedTopic: string;
@@ -159,11 +159,9 @@ export const ConsultationSection = memo(function ConsultationSection({
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left: Heading + Verified Working Hours */}
-          <motion.div
-            initial={{opacity: 0, y: 20}}
-            whileInView={{opacity: 1, y: 0}}
-            viewport={{once: true, amount: 0.2}}
-            transition={{duration: 0.7, ease: [0.16, 1, 0.3, 1]}}
+          <ScrollReveal
+            variant="fade-right"
+            duration={0.75}
             className="flex min-w-0 flex-col justify-between lg:col-span-5"
           >
             <div>
@@ -213,14 +211,13 @@ export const ConsultationSection = memo(function ConsultationSection({
             <p className="mt-6 text-xs leading-relaxed text-[#615B53]">
               {t.consultation.hoursDisclaimer}
             </p>
-          </motion.div>
+          </ScrollReveal>
 
           {/* Right: Interactive Appointment Request Form */}
-          <motion.div
-            initial={{opacity: 0, y: 20}}
-            whileInView={{opacity: 1, y: 0}}
-            viewport={{once: true, amount: 0.15}}
-            transition={{duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1]}}
+          <ScrollReveal
+            variant="fade-left"
+            delay={0.1}
+            duration={0.75}
             className="min-w-0 lg:col-span-7"
           >
             <form
@@ -449,7 +446,7 @@ export const ConsultationSection = memo(function ConsultationSection({
                 </div>
               )}
             </form>
-          </motion.div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

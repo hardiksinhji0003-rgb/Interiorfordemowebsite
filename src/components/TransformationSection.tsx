@@ -1,9 +1,9 @@
 import {memo, useCallback, useEffect, useRef, useState} from 'react';
-import {motion} from 'motion/react';
 import {MoveHorizontal} from 'lucide-react';
 import {TRANSFORMATION_PAIRS} from '../data/studioData';
 import {useLanguage} from '../i18n/LanguageContext';
 import {ImageWithFallback} from './ImageWithFallback';
+import {ScrollReveal} from './ScrollReveal';
 
 export const TransformationSection = memo(function TransformationSection() {
   const {t} = useLanguage();
@@ -127,67 +127,59 @@ export const TransformationSection = memo(function TransformationSection() {
       className="section-cv border-b border-[#F9F6F1]/10 bg-[#171513] py-20 text-[#F9F6F1] sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-        <motion.div
-          initial={{opacity: 0, y: 18}}
-          whileInView={{opacity: 1, y: 0}}
-          viewport={{once: true, amount: 0.2}}
-          transition={{duration: 0.65, ease: [0.16, 1, 0.3, 1]}}
-          className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
-        >
-          <div className="max-w-2xl">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <ScrollReveal variant="fade-right" duration={0.7} className="max-w-2xl">
             <p className="text-xs font-medium tracking-[0.18em] text-[#C7A66B] uppercase">
               {t.transformations.kicker}
             </p>
             <h2 className="font-editorial text-balance mt-4 text-[clamp(1.95rem,3.3vw,3.1rem)] font-normal leading-[1.14] tracking-tight text-[#F9F6F1]">
               {t.transformations.heading}
             </h2>
-          </div>
+          </ScrollReveal>
 
-          <p className="max-w-md text-sm leading-relaxed text-[#B8B0A4]">
-            {t.transformations.subtitle}
-          </p>
-        </motion.div>
-
-        {/* Comparison Category Switcher */}
-        <div
-          role="tablist"
-          aria-label={t.transformations.kicker}
-          className="mt-10 flex flex-wrap gap-2"
-        >
-          {TRANSFORMATION_PAIRS.map((pair) => {
-            const isActive = pair.id === activeId;
-            const loc = t.transformations.pairs[pair.id] || pair;
-            return (
-              <button
-                key={pair.id}
-                role="tab"
-                aria-selected={isActive}
-                type="button"
-                onClick={() => {
-                  setActiveId(pair.id);
-                  pendingPercentRef.current = 50;
-                  setSplitPercent(50);
-                }}
-                className={`min-h-[42px] max-w-full rounded-sm px-3.5 py-2 text-left text-xs font-medium tracking-wide whitespace-normal transition-colors duration-200 sm:px-4 sm:whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C7A66B] ${
-                  isActive
-                    ? 'bg-[#C7A66B] text-[#171513]'
-                    : 'border border-[#F9F6F1]/15 bg-[#26221E] text-[#E7E0D5] hover:border-[#C7A66B]/60'
-                }`}
-              >
-                {loc.label}
-              </button>
-            );
-          })}
+          <ScrollReveal variant="fade-left" delay={0.08} duration={0.7} className="max-w-md">
+            <p className="text-sm leading-relaxed text-[#B8B0A4]">
+              {t.transformations.subtitle}
+            </p>
+          </ScrollReveal>
         </div>
 
+        {/* Comparison Category Switcher */}
+        <ScrollReveal variant="fade-up" delay={0.06} duration={0.6} className="mt-10">
+          <div
+            role="tablist"
+            aria-label={t.transformations.kicker}
+            className="flex flex-wrap gap-2"
+          >
+            {TRANSFORMATION_PAIRS.map((pair) => {
+              const isActive = pair.id === activeId;
+              const loc = t.transformations.pairs[pair.id] || pair;
+              return (
+                <button
+                  key={pair.id}
+                  role="tab"
+                  aria-selected={isActive}
+                  type="button"
+                  onClick={() => {
+                    setActiveId(pair.id);
+                    pendingPercentRef.current = 50;
+                    setSplitPercent(50);
+                  }}
+                  className={`min-h-[42px] max-w-full rounded-sm px-3.5 py-2 text-left text-xs font-medium tracking-wide whitespace-normal transition-colors duration-200 sm:px-4 sm:whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C7A66B] ${
+                    isActive
+                      ? 'bg-[#C7A66B] text-[#171513]'
+                      : 'border border-[#F9F6F1]/15 bg-[#26221E] text-[#E7E0D5] hover:border-[#C7A66B]/60'
+                  }`}
+                >
+                  {loc.label}
+                </button>
+              );
+            })}
+          </div>
+        </ScrollReveal>
+
         {/* Interactive Comparison Slider */}
-        <motion.div
-          initial={{opacity: 0, y: 20}}
-          whileInView={{opacity: 1, y: 0}}
-          viewport={{once: true, amount: 0.15}}
-          transition={{duration: 0.7, ease: [0.16, 1, 0.3, 1]}}
-          className="mt-8"
-        >
+        <ScrollReveal variant="zoom-in" duration={0.75} className="mt-8">
           <div
             ref={containerRef}
             role="slider"
@@ -288,7 +280,7 @@ export const TransformationSection = memo(function TransformationSection() {
               {Math.round(100 - splitPercent)}% {t.transformations.afterRatioLabel}
             </p>
           </div>
-        </motion.div>
+        </ScrollReveal>
       </div>
     </section>
   );
