@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond", "Noto Serif Gujarati", "Noto Serif Devanagari", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", "Noto Sans Gujarati", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --color-ivory: #f9f6f1;
   --color-travertine: #f1ece3;
   --color-sandstone: #e5ddd0;
@@ -16,19 +16,73 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    width: 100%;
+    max-width: 100%;
     overflow-x: clip;
+    background-color: #171513;
+    scrollbar-width: thin;
+    scrollbar-color: #9e7b42 #171513;
+  }
+
+  html[lang="gu"] {
+    --font-serif: "Noto Serif Gujarati", "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Noto Sans Gujarati", "Manrope", -apple-system, sans-serif;
+  }
+
+  html[lang="hi"] {
+    --font-serif: "Noto Serif Devanagari", "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Noto Sans Devanagari", "Manrope", -apple-system, sans-serif;
   }
 
   body {
     font-family: var(--font-sans);
     background-color: #f9f6f1;
     color: #171513;
+    width: 100%;
+    max-width: 100%;
     overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, .font-editorial {
     font-family: var(--font-serif);
   }
+
+  .font-brand {
+    font-family: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  }
+
+  /* Optical line-height compensation for Gujarati and Devanagari ascenders/matras */
+  html[lang="gu"] h1,
+  html[lang="gu"] h2,
+  html[lang="gu"] h3,
+  html[lang="hi"] h1,
+  html[lang="hi"] h2,
+  html[lang="hi"] h3 {
+    line-height: 1.24;
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Integrated architectural scrollbar — eliminates jarring white right-hand browser strip */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #171513;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #9e7b42;
+  border-radius: 9999px;
+  border: 2px solid #171513;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #c7a66b;
 }
 
 .tabular-nums {
@@ -39,9 +93,58 @@
   text-wrap: balance;
 }
 
+/* Skip off-screen layout/paint for below-the-fold sections while preserving scroll height */
+.section-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
+/* Smooth GPU-composited continuous floating animations (10-14px travel, 3.8-4.8s) */
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes floatGentleBalanced {
+  0%,
+  100% {
+    transform: translate3d(0, 5px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-float-hero {
+  animation: floatGentle 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-diagram {
+  animation: floatGentle 4.2s ease-in-out 0.4s infinite;
+  will-change: transform;
+}
+
+.animate-float-card {
+  animation: floatGentleBalanced var(--float-duration, 4s) ease-in-out var(--float-delay, 0s) infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-float-hero,
+  .animate-float-diagram,
+  .animate-float-card {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
   }
   *,
   *::before,

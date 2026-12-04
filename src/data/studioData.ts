@@ -12,13 +12,91 @@ export const STUDIO_INFO = {
   mapsUrl: 'https://maps.app.goo.gl/b3gij4Jvj5MGDscLA',
 } as const;
 
-export const STUDIO_IMAGES = {
-  heroLiving: '/src/assets/images/hero_luxury_living_1796402054182.jpg',
+export const FOUNDER_INFO = {
+  name: 'A.R Darshan Solanki',
+  phoneDisplay: '+91 94282 26624',
+  phoneHref: 'tel:+919428226624',
+  whatsappUrl: 'https://wa.me/919428226624',
+  instagramHandle: '@ar.darshan_',
+  instagramUrl:
+    'https://www.instagram.com/ar.darshan_?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw==',
+  portrait: '/assets/aistudio/image_6fb1dcf5.png',
+} as const;
+
+/**
+ * All 16 user-provided studio photographs, interior renders, architectural facades, and spatial diagrams.
+ */
+export const USER_STUDIO_MEDIA = {
+  doubleHeightDining: '/assets/aistudio/image_4d24f8c6.png',
+  oliveReceptionLounge: '/assets/aistudio/image_04b2da6b.png',
+  brickJaaliVeranda: '/assets/aistudio/image_3799734c.png',
+  sageTeaCounter: '/assets/aistudio/image_9609bdc2.png',
+  studioConferenceTable: '/assets/aistudio/image_2ecff079.png',
+  studioWorkstationMap: '/assets/aistudio/image_35fea014.png',
+  sageLivingMediaWall: '/assets/aistudio/image_5b2e142b.png',
+  cantileverConcreteVilla: '/assets/aistudio/image_09ad9f00.png',
+  studioBoardsDesk: '/assets/aistudio/image_3f73bb51.png',
+  brickLoungeCognac: '/assets/aistudio/image_3df2abea.png',
+  studioGreenPartition: '/assets/aistudio/image_a6d39247.png',
+  pastelUrbanFacade: '/assets/aistudio/image_e7077a6b.png',
+  brickUrbanFacade: '/assets/aistudio/image_1af77ec9.png',
+  isometricVillaMassing: '/assets/aistudio/image_13275600.png',
+  livingStaircaseGallery: '/assets/aistudio/image_db8f1dd2.png',
+  explodedFloorPlan: '/assets/aistudio/image_b3ead86b.png',
+} as const;
+
+export const HERO_SLIDES = [
+  {
+    src: USER_STUDIO_MEDIA.doubleHeightDining,
+    alt: 'Double-height exposed brick and warm plaster residence dining and kitchen volume',
+    caption: 'Double-Height Brick & Plaster Residence',
+  },
+  {
+    src: USER_STUDIO_MEDIA.livingStaircaseGallery,
+    alt: 'Exposed brick living lounge opening into floating staircase and double-height dining',
+    caption: 'Open-Plan Living & Floating Staircase',
+  },
+  {
+    src: USER_STUDIO_MEDIA.brickJaaliVeranda,
+    alt: 'Brick jaali courtyard veranda entrance with dappled sunlight and lush foliage',
+    caption: 'Brick Jaali Courtyard Entry',
+  },
+] as const;
+
+export const STUDIO_ATELIER_GALLERY = [
+  {
+    id: 'atelier-conference',
+    src: USER_STUDIO_MEDIA.studioConferenceTable,
+    title: 'Client Consultation Table',
+    caption: 'Laser-cut urban context map & warm linen sconces inside our Gandhinagar studio',
+    spanClass: 'sm:col-span-1 sm:row-span-2',
+  },
+  {
+    id: 'atelier-boards',
+    src: USER_STUDIO_MEDIA.studioBoardsDesk,
+    title: 'Design Pin-Up & 3D Desk',
+    caption: 'Project elevation boards, 3D visualization workstation & VR spatial preview setup',
+    spanClass: 'sm:col-span-2 sm:row-span-1',
+  },
+  {
+    id: 'atelier-partition',
+    src: USER_STUDIO_MEDIA.studioGreenPartition,
+    title: 'Studio Material Partition',
+    caption: 'Signature forest-green joinery, walnut cabinetry & physical site models',
+    spanClass: 'sm:col-span-1 sm:row-span-1',
+  },
+  {
+    id: 'atelier-workstation',
+    src: USER_STUDIO_MEDIA.studioWorkstationMap,
+    title: 'Architectural Modeling Bay',
+    caption: 'Physical masterplan craft paired with real-time digital interior modeling',
+    spanClass: 'sm:col-span-1 sm:row-span-1',
+  },
+] as const;
+
+export const SHELL_BEFORE_IMAGES = {
   beforeLiving: '/src/assets/images/before_bare_living_1796402054245.jpg',
-  afterKitchen: '/src/assets/images/after_luxury_kitchen_1796402055525.jpg',
   beforeKitchen: '/src/assets/images/before_bare_kitchen_1796402055085.jpg',
-  bedroom: '/src/assets/images/portfolio_luxury_bedroom_1796402055073.jpg',
-  atelierDining: '/src/assets/images/portfolio_atelier_dining_1796402055567.jpg',
 } as const;
 
 export interface ServiceItem {
@@ -29,100 +107,100 @@ export interface ServiceItem {
   description: string;
   deliverables: string;
   image?: string;
-  featured?: boolean;
+  containImage?: boolean;
 }
 
 /**
  * Editable proposed studio service categories.
- * Update or reorder items here as the studio's offerings evolve.
  */
 export const STUDIO_SERVICES: ServiceItem[] = [
   {
     id: 'residential-interior-design',
     number: '01',
     title: 'Residential Interior Design',
-    scope: 'Proposed Studio Offering · End-to-End Home',
+    scope: 'Proposed Studio Offering · Complete Homes',
     description:
-      'Cohesive spatial planning and warm architectural styling tailored to the rhythm of daily family living.',
-    deliverables: 'Layout Planning · Material Palette · Lighting Direction',
-    image: STUDIO_IMAGES.heroLiving,
-    featured: true,
+      'Cohesive double-height volumes, exposed brick warmth, and custom cabinetry shaped around everyday family living.',
+    deliverables: 'Spatial Layout · Material Palette · Lighting Direction',
+    image: USER_STUDIO_MEDIA.doubleHeightDining,
   },
   {
     id: 'luxury-home-interiors',
     number: '02',
-    title: 'Luxury Home Interiors',
-    scope: 'Proposed Studio Offering · Villas & Residences',
+    title: 'Luxury Home Interiors & Facades',
+    scope: 'Proposed Studio Offering · Villas & Townhomes',
     description:
-      'Bespoke finishes, natural stone detailing, and layered textures crafted for refined residential sanctuaries.',
-    deliverables: 'Bespoke Millwork · Stone & Veneer · Curated Styling',
-    image: STUDIO_IMAGES.atelierDining,
-    featured: true,
+      'Harmonizing exterior architectural massing, recessed terraces, and brick-jaali courtyards with serene interior volumes.',
+    deliverables: 'Elevation Design · Courtyard Integration · Bespoke Finishes',
+    image: USER_STUDIO_MEDIA.brickUrbanFacade,
   },
   {
     id: 'living-room-design',
     number: '03',
     title: 'Living Room Design',
-    scope: 'Proposed Studio Offering · Social & Gathering Spaces',
+    scope: 'Proposed Studio Offering · Gathering Spaces',
     description:
-      'Balanced seating proportions, feature wall architecture, and warm ambient lighting for welcoming focal rooms.',
-    deliverables: 'Feature Walls · Custom Seating · Acoustic Drapery',
-  },
-  {
-    id: 'bedroom-interior-design',
-    number: '04',
-    title: 'Bedroom Interior Design',
-    scope: 'Proposed Studio Offering · Private Suites',
-    description:
-      'Restful bedroom sanctuaries pairing bespoke wardrobes, upholstered headboards, and calm tonal layering.',
-    deliverables: 'Wardrobe Systems · Soft Lighting · Tactile Textiles',
-    image: STUDIO_IMAGES.bedroom,
-  },
-  {
-    id: 'modular-kitchen-design',
-    number: '05',
-    title: 'Modular Kitchen Design',
-    scope: 'Proposed Studio Offering · Culinary Architecture',
-    description:
-      'Ergonomic kitchen workflows integrating concealed storage, stone islands, and durable matte cabinetry.',
-    deliverables: 'Work-Triangle Ergonomics · Stone Counters · Hardware Spec',
-    image: STUDIO_IMAGES.afterKitchen,
-  },
-  {
-    id: 'commercial-interior-design',
-    number: '06',
-    title: 'Commercial Interior Design',
-    scope: 'Proposed Studio Offering · Retail & Hospitality',
-    description:
-      'Distinctive brand-aligned environments designed to leave a memorable impression on guests and clients.',
-    deliverables: 'Spatial Identity · Reception Areas · Custom Display',
-  },
-  {
-    id: 'office-interiors',
-    number: '07',
-    title: 'Office Interiors',
-    scope: 'Proposed Studio Offering · Executive & Studio Workspaces',
-    description:
-      'Focused, composed work environments balancing acoustic comfort, natural daylight, and refined materiality.',
-    deliverables: 'Workstation Zoning · Boardrooms · Task Lighting',
+      'Anchored media walls, vertical louver partitions, and warm tactile upholstery calibrated for conversation and calm.',
+    deliverables: 'Feature Walls · Louver Partitions · Custom Seating',
+    image: USER_STUDIO_MEDIA.livingStaircaseGallery,
   },
   {
     id: 'space-planning',
-    number: '08',
-    title: 'Space Planning',
-    scope: 'Proposed Studio Offering · Architectural Zoning',
+    number: '04',
+    title: 'Space Planning & Multi-Level Zoning',
+    scope: 'Proposed Studio Offering · Architectural Flow',
     description:
-      'Thoughtful circulation and furniture layout studies that unlock proportion, light, and usable square footage.',
-    deliverables: '2D Floor Plans · Circulation Studies · Elevation Cuts',
+      'Floor-by-floor volumetric planning uniting parking courts, double-height social zones, private bedroom suites, and terrace decks.',
+    deliverables: '2D Plans · Axonometric Zoning · Circulation Studies',
+    image: USER_STUDIO_MEDIA.explodedFloorPlan,
+    containImage: true,
+  },
+  {
+    id: 'bedroom-interior-design',
+    number: '05',
+    title: 'Bedroom Interior Design',
+    scope: 'Proposed Studio Offering · Private Suites',
+    description:
+      'Restful private suites with integrated full-height wardrobes, acoustic drapery, and gentle cove lighting.',
+    deliverables: 'Wardrobe Millwork · Soft Lighting · Textile Layering',
+  },
+  {
+    id: 'modular-kitchen-design',
+    number: '06',
+    title: 'Modular Kitchen & Dining Design',
+    scope: 'Proposed Studio Offering · Culinary Architecture',
+    description:
+      'Matte taupe and sage cabinetry paired with seamless tea counters, backlit stone niches, and ergonomic workflows.',
+    deliverables: 'Work-Triangle Planning · Stone Counters · Hardware Spec',
+    image: USER_STUDIO_MEDIA.sageTeaCounter,
+  },
+  {
+    id: 'commercial-interior-design',
+    number: '07',
+    title: 'Commercial Interior Design',
+    scope: 'Proposed Studio Offering · Lounges & Reception',
+    description:
+      'Distinctive olive-toned client lounges, feature clocks, and sculptural furniture crafted for memorable hospitality.',
+    deliverables: 'Reception Styling · Acoustic Drapery · Custom Display',
+    image: USER_STUDIO_MEDIA.oliveReceptionLounge,
+  },
+  {
+    id: 'office-interiors',
+    number: '08',
+    title: 'Office & Studio Interiors',
+    scope: 'Proposed Studio Offering · Workspaces',
+    description:
+      'Purpose-built creative offices pairing forest-green partitions, warm task lighting, and collaborative pin-up walls.',
+    deliverables: 'Workstation Zoning · Storage Walls · Task Illumination',
   },
   {
     id: '3d-interior-visualization',
     number: '09',
-    title: '3D Interior Visualization',
-    scope: 'Proposed Studio Offering · Visual Previews',
+    title: '3D Interior & Architectural Visualization',
+    scope: 'Proposed Studio Offering · Perspective & VR Previews',
     description:
-      'Photorealistic perspective renders allowing you to experience lighting, finishes, and proportions before execution.',
-    deliverables: '3D Perspectives · Material Previews · Lighting Moods',
+      'Photorealistic renders, isometric massing studies, and VR walkthroughs that bring light and materiality to life before site execution.',
+    deliverables: '3D Perspectives · Isometric Massing · VR Walkthroughs',
   },
   {
     id: 'furniture-lighting-concepts',
@@ -130,39 +208,35 @@ export const STUDIO_SERVICES: ServiceItem[] = [
     title: 'Furniture & Lighting Concepts',
     scope: 'Proposed Studio Offering · Bespoke Elements',
     description:
-      'Curated loose furniture silhouettes and layered ambient, task, and accent illumination schemes.',
+      'Curated loose furniture silhouettes, pendant statements, and warm cove-lit wall grazers that sculpt texture.',
     deliverables: 'Custom Furniture Briefs · Fixture Selection · Warmth Mapping',
   },
   {
     id: 'interior-styling-material-selection',
     number: '11',
     title: 'Interior Styling & Material Selection',
-    scope: 'Proposed Studio Offering · Finishes & Objects',
+    scope: 'Proposed Studio Offering · Bricks, Veneers & Textiles',
     description:
-      'Hands-on curation of stones, timber veneers, upholstery fabrics, ceramics, and final decorative layering.',
-    deliverables: 'Sample Boards · Textile Curation · Art & Object Placement',
+      'Hands-on curation of terracotta brick, sage laminates, smoked timber veneers, indoor planters, and framed botanicals.',
+    deliverables: 'Material Sample Boards · Botanicals · Final Art Styling',
   },
 ];
 
 export type PortfolioCategory =
   | 'All'
-  | 'Living Rooms'
-  | 'Bedrooms'
-  | 'Modular Kitchens'
-  | 'Luxury Homes'
-  | 'Dining Areas'
-  | 'Commercial Spaces'
-  | 'Modern Minimal Interiors';
+  | 'Living & Lounges'
+  | 'Dining & Kitchens'
+  | 'Architecture & Facades'
+  | 'Space Planning & 3D'
+  | 'Inside Our Studio';
 
 export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
   'All',
-  'Living Rooms',
-  'Bedrooms',
-  'Modular Kitchens',
-  'Luxury Homes',
-  'Dining Areas',
-  'Commercial Spaces',
-  'Modern Minimal Interiors',
+  'Living & Lounges',
+  'Dining & Kitchens',
+  'Architecture & Facades',
+  'Space Planning & 3D',
+  'Inside Our Studio',
 ];
 
 export interface PortfolioItem {
@@ -170,93 +244,191 @@ export interface PortfolioItem {
   title: string;
   category: Exclude<PortfolioCategory, 'All'>;
   image: string;
-  imagePosition?: string;
   aspectClass: string;
+  containImage?: boolean;
   palette: string;
   conceptNote: string;
-  disclaimer: string;
+  badgeLabel: string;
 }
 
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
-    id: 'living-travertine-salon',
-    title: 'Travertine & Fluted Walnut Salon',
-    category: 'Living Rooms',
-    image: STUDIO_IMAGES.heroLiving,
+    id: 'double-height-dining-kitchen',
+    title: 'Double-Height Brick & Taupe Dining Hall',
+    category: 'Dining & Kitchens',
+    image: USER_STUDIO_MEDIA.doubleHeightDining,
     aspectClass: 'md:col-span-2 md:row-span-2',
-    palette: 'Warm Ivory · Fluted Walnut · Brushed Champagne',
+    palette: 'Wire-Cut Terracotta Brick · Matte Taupe Joinery · Charcoal Steel',
     conceptNote:
-      'A sunlit gathering space anchored by a honed travertine hearth, curved boucle seating, and sheer floor-to-ceiling linen drapery.',
-    disclaimer: 'Conceptual Design Study · Illustrative Demo Visual',
+      'A soaring two-story dining court bridging an open modular kitchen and botanical artwork illuminated by twin perforated pendants.',
+    badgeLabel: 'Interior Render · Residence Concept',
   },
   {
-    id: 'bedroom-alabaster-suite',
-    title: 'Alabaster & Timber Primary Suite',
-    category: 'Bedrooms',
-    image: STUDIO_IMAGES.bedroom,
+    id: 'living-lounge-staircase',
+    title: 'Open-Plan Lounge & Floating Staircase',
+    category: 'Living & Lounges',
+    image: USER_STUDIO_MEDIA.livingStaircaseGallery,
     aspectClass: 'md:col-span-1 md:row-span-1',
-    palette: 'Oatmeal Linen · Smoked Walnut · Warm Alabaster',
+    palette: 'Exposed Clay Brick · Terrazzo Steps · Powder-Coated Steel',
     conceptNote:
-      'Vertical walnut fluting frames a tailored upholstered headboard while diffused wall sconces cast soft evening warmth.',
-    disclaimer: 'Conceptual Design Study · Illustrative Demo Visual',
+      'Seamless visual flow from the textured media lounge past a suspended shelving screen into the sunlit staircase and dining bay.',
+    badgeLabel: 'Interior Render · Residence Concept',
   },
   {
-    id: 'kitchen-calacatta-island',
-    title: 'Bookmatched Stone Culinary Island',
-    category: 'Modular Kitchens',
-    image: STUDIO_IMAGES.afterKitchen,
+    id: 'sage-media-louver-living',
+    title: 'Sage Olive Media Wall & Vertical Louvers',
+    category: 'Living & Lounges',
+    image: USER_STUDIO_MEDIA.sageLivingMediaWall,
     aspectClass: 'md:col-span-1 md:row-span-1',
-    palette: 'Calacatta Gold · Matte Taupe · Smoked Oak',
+    palette: 'Sage Olive Lacquer · Pale Stone Brick · Matte Black Louvers',
     conceptNote:
-      'Clean handleless cabinetry paired with a monolithic veined stone island and recessed warm task illumination.',
-    disclaimer: 'Conceptual Design Study · Illustrative Demo Visual',
+      'A floating sage-green console and backlit display ledges framed by crisp vertical louvers that preserve sightlines.',
+    badgeLabel: 'Interior Render · Living Room',
   },
   {
-    id: 'dining-arched-pavilion',
-    title: 'Arched Plaster & Travertine Dining',
-    category: 'Dining Areas',
-    image: STUDIO_IMAGES.atelierDining,
+    id: 'olive-velvet-reception',
+    title: 'Olive & Stone Brick Reception Lounge',
+    category: 'Living & Lounges',
+    image: USER_STUDIO_MEDIA.oliveReceptionLounge,
+    aspectClass: 'md:col-span-1 md:row-span-1',
+    palette: 'Moss Olive Upholstery · Pale Masonry · Smoked Tinted Glass',
+    conceptNote:
+      'Tailored low-profile seating anchored by floor-to-ceiling olive drapery, minimalist wall clock, and indirect ceiling coves.',
+    badgeLabel: 'Interior Render · Commercial Lounge',
+  },
+  {
+    id: 'sage-brick-tea-bar',
+    title: 'Backlit Brick & Sage Tea Counter',
+    category: 'Dining & Kitchens',
+    image: USER_STUDIO_MEDIA.sageTeaCounter,
     aspectClass: 'md:col-span-2 md:row-span-1',
-    palette: 'Limewash Plaster · Raw Travertine · Woven Leather',
+    palette: 'Sage Monolith · Washed Stone Brick · Warm Bronze Dome',
     conceptNote:
-      'Sculptural stone dining furniture sits beneath exposed timber beams and a softly backlit architectural wall niche.',
-    disclaimer: 'Conceptual Design Study · Illustrative Demo Visual',
+      'An intimate breakfast and tea island tucked beneath a skylight slope with linear cove grazing across textured masonry.',
+    badgeLabel: 'Interior Render · Kitchen & Dining',
   },
   {
-    id: 'luxury-villa-living',
-    title: 'Double-Light Residence Lounge',
-    category: 'Luxury Homes',
-    image: STUDIO_IMAGES.heroLiving,
-    imagePosition: 'object-right',
+    id: 'cognac-brick-waiting-lounge',
+    title: 'Terracotta Brick & Cognac Sofa Salon',
+    category: 'Living & Lounges',
+    image: USER_STUDIO_MEDIA.brickLoungeCognac,
     aspectClass: 'md:col-span-1 md:row-span-1',
-    palette: 'Honed Limestone · Antique Brass · Raw Silk',
+    palette: 'Warm Clay Brick · Cognac Leatherette · Brushed Bronze Doors',
     conceptNote:
-      'Layered natural textures and generous circulation lines designed for effortless residential entertaining.',
-    disclaimer: 'Conceptual Design Study · Illustrative Demo Visual',
+      'Clean architectural proportions bathed in crisp afternoon light, paired with framed botanical prints and indoor palms.',
+    badgeLabel: 'Interior Render · Lounge Study',
   },
   {
-    id: 'commercial-atelier-gallery',
-    title: 'Boutique Studio & Client Pavilion',
-    category: 'Commercial Spaces',
-    image: STUDIO_IMAGES.atelierDining,
-    imagePosition: 'object-left',
-    aspectClass: 'md:col-span-1 md:row-span-1',
-    palette: 'Hand-Troweled Lime · Bronze Trim · Limestone',
+    id: 'brick-jaali-veranda',
+    title: 'Brick Jaali & Concrete Arrival Veranda',
+    category: 'Architecture & Facades',
+    image: USER_STUDIO_MEDIA.brickJaaliVeranda,
+    aspectClass: 'md:col-span-2 md:row-span-1',
+    palette: 'Perforated Brick Jaali · Raw Plaster · Black Steel Framing',
     conceptNote:
-      'A gallery-inspired commercial reception environment balancing warm hospitality with architectural clarity.',
-    disclaimer: 'Conceptual Design Study · Illustrative Demo Visual',
+      'A shaded transitional porch filtering harsh Gujarat sunlight through staggered brick screens onto cool stone paving.',
+    badgeLabel: 'Architectural Render · Exterior Porch',
   },
   {
-    id: 'minimal-serene-retreat',
-    title: 'Quiet Minimalist Sanctuary',
-    category: 'Modern Minimal Interiors',
-    image: STUDIO_IMAGES.bedroom,
-    imagePosition: 'object-right',
+    id: 'brick-urban-townhome',
+    title: 'Exposed Brick & Recessed Balcony Facade',
+    category: 'Architecture & Facades',
+    image: USER_STUDIO_MEDIA.brickUrbanFacade,
     aspectClass: 'md:col-span-1 md:row-span-1',
-    palette: 'Chalk Plaster · Bleached Oak · Boucle',
+    palette: 'Red Clay Masonry · Smooth Sand Plaster · Corten Gate',
     conceptNote:
-      'Restrained architectural geometry allowing natural morning daylight and tactile fabrics to define the room.',
-    disclaimer: 'Conceptual Design Study · Illustrative Demo Visual',
+      'Three-story urban residential elevation balancing deep shaded sit-outs, brick bands, and a planted rooftop pergola.',
+    badgeLabel: 'Architectural Elevation · Residence',
+  },
+  {
+    id: 'pastel-cantilever-facade',
+    title: 'Polychrome Cantilevered Urban Residence',
+    category: 'Architecture & Facades',
+    image: USER_STUDIO_MEDIA.pastelUrbanFacade,
+    aspectClass: 'md:col-span-1 md:row-span-1',
+    palette: 'Muted Terracotta · Dusty Slate Blue · Soft Sage Planters',
+    conceptNote:
+      'Layered projecting balcony volumes softened by cascading greenery and crisp whitewashed brick textures.',
+    badgeLabel: 'Architectural Elevation · Concept',
+  },
+  {
+    id: 'cantilever-concrete-villa',
+    title: 'Cantilevered Monolith Concrete Villa',
+    category: 'Architecture & Facades',
+    image: USER_STUDIO_MEDIA.cantileverConcreteVilla,
+    aspectClass: 'md:col-span-1 md:row-span-1',
+    containImage: true,
+    palette: 'Board-Formed Concrete · Anodized Black Frames · Cypress Green',
+    conceptNote:
+      'Sculptural cantilevered upper glass gallery hovering cleanly over a shaded arrival court and vertical slot window.',
+    badgeLabel: 'Architectural Elevation · Villa Study',
+  },
+  {
+    id: 'isometric-villa-massing',
+    title: 'Isometric Courtyard Residence Massing',
+    category: 'Space Planning & 3D',
+    image: USER_STUDIO_MEDIA.isometricVillaMassing,
+    aspectClass: 'md:col-span-1 md:row-span-1',
+    palette: 'Terracotta Stucco · Timber Louver Screen · Terrace Planters',
+    conceptNote:
+      'Bird’s-eye volumetric composition illustrating stepped roof terraces, perimeter gardens, and privacy louver screens.',
+    badgeLabel: '3D Architectural Visualization',
+  },
+  {
+    id: 'exploded-floor-plan-axonometric',
+    title: 'Four-Level Exploded Spatial Diagram',
+    category: 'Space Planning & 3D',
+    image: USER_STUDIO_MEDIA.explodedFloorPlan,
+    aspectClass: 'md:col-span-1 md:row-span-1',
+    containImage: true,
+    palette: 'Ground Arrival · Living Core · Private Suites · Roof Deck',
+    conceptNote:
+      'Complete vertical circulation study mapping furniture placement, staircase connectivity, wardrobes, and open-to-sky terraces.',
+    badgeLabel: 'Spatial Zoning · Axonometric Plan',
+  },
+  {
+    id: 'studio-conference-room',
+    title: 'Paryavas Consultation & Map Room',
+    category: 'Inside Our Studio',
+    image: USER_STUDIO_MEDIA.studioConferenceTable,
+    aspectClass: 'md:col-span-1 md:row-span-1',
+    palette: 'Bronze-Toned Table · Laser-Cut Urban Map · Warm Linen Sconces',
+    conceptNote:
+      'Our Gandhinagar meeting space centered around an engraved city-fabric artwork and warm diffused wall lighting.',
+    badgeLabel: 'Studio Photograph · Gandhinagar',
+  },
+  {
+    id: 'studio-boards-vr-desk',
+    title: 'Project Pin-Up Wall & 3D Visualization Bay',
+    category: 'Inside Our Studio',
+    image: USER_STUDIO_MEDIA.studioBoardsDesk,
+    aspectClass: 'md:col-span-2 md:row-span-1',
+    palette: 'Forest Green Laminate · Backlit Plaster · Warm Oak Desk',
+    conceptNote:
+      'Where architectural concept sheets, physical material pairings, and VR spatial walkthroughs come together.',
+    badgeLabel: 'Studio Photograph · Gandhinagar',
+  },
+  {
+    id: 'studio-bauhaus-partition',
+    title: 'Studio Storage & Color-Block Partition',
+    category: 'Inside Our Studio',
+    image: USER_STUDIO_MEDIA.studioGreenPartition,
+    aspectClass: 'md:col-span-1 md:row-span-1',
+    palette: 'Deep Pine Green · Teak Veneer · Slate, Terracotta & Ivory Panels',
+    conceptNote:
+      'Custom studio millwork integrating louvered sightlines, site massing models, and tactile color accents.',
+    badgeLabel: 'Studio Photograph · Gandhinagar',
+  },
+  {
+    id: 'studio-modeling-station',
+    title: 'Physical Site Model & CAD Workstation',
+    category: 'Inside Our Studio',
+    image: USER_STUDIO_MEDIA.studioWorkstationMap,
+    aspectClass: 'md:col-span-1 md:row-span-1',
+    palette: 'Raw Linen Pinboard · Laser-Cut Timber Model · Warm LED Cove',
+    conceptNote:
+      'Daily design studio workflow uniting tactile scaled urban models with live 3D interior modeling.',
+    badgeLabel: 'Studio Photograph · Gandhinagar',
   },
 ];
 
@@ -275,46 +447,46 @@ export const TRANSFORMATION_PAIRS: TransformationPair[] = [
   {
     id: 'living',
     label: 'Living Room Transformation',
-    title: 'From Raw Concrete Shell to Warm Architectural Salon',
+    title: 'From Raw Concrete Shell to Exposed Brick & Staircase Lounge',
     subtitle:
-      'Illustrative demo comparison showcasing spatial zoning, timber wall cladding, cove lighting, and custom upholstery.',
-    beforeImage: STUDIO_IMAGES.beforeLiving,
-    afterImage: STUDIO_IMAGES.heroLiving,
+      'Illustrative shell-to-finish comparison showcasing open-plan zoning, exposed brick cladding, and custom steel-and-terrazzo circulation.',
+    beforeImage: SHELL_BEFORE_IMAGES.beforeLiving,
+    afterImage: USER_STUDIO_MEDIA.livingStaircaseGallery,
     beforeCaption: 'Unfinished bare structural shell',
-    afterCaption: 'Conceptual luxury living finish',
+    afterCaption: 'Brick & terrazzo living lounge finish',
   },
   {
-    id: 'bedroom',
-    label: 'Bedroom Transformation',
-    title: 'From Empty Structural Envelope to Serene Private Suite',
+    id: 'dining',
+    label: 'Double-Height Dining',
+    title: 'From Blank Masonry Volume to Double-Height Brick & Plaster Court',
     subtitle:
-      'Illustrative demo comparison demonstrating acoustic timber fluting, upholstered millwork, and balanced daylighting.',
-    beforeImage: STUDIO_IMAGES.beforeLiving,
-    afterImage: STUDIO_IMAGES.bedroom,
+      'Illustrative comparison highlighting double-height brick texture, warm cove lighting, and integrated modular kitchen alignment.',
+    beforeImage: SHELL_BEFORE_IMAGES.beforeLiving,
+    afterImage: USER_STUDIO_MEDIA.doubleHeightDining,
     beforeCaption: 'Bare pre-interior room envelope',
-    afterCaption: 'Conceptual serene bedroom suite',
+    afterCaption: 'Double-height brick & taupe dining finish',
   },
   {
     id: 'kitchen',
-    label: 'Kitchen Transformation',
-    title: 'From Exposed Masonry Utility Space to Bespoke Modular Kitchen',
+    label: 'Tea Bar & Kitchen',
+    title: 'From Exposed Utility Wall to Backlit Brick & Sage Counter',
     subtitle:
-      'Illustrative demo comparison highlighting concealed appliance integration, waterfall stone island, and under-cabinet lighting.',
-    beforeImage: STUDIO_IMAGES.beforeKitchen,
-    afterImage: STUDIO_IMAGES.afterKitchen,
+      'Illustrative comparison demonstrating matte sage monolithic joinery, warm linear masonry grazing, and sculptural pendant lighting.',
+    beforeImage: SHELL_BEFORE_IMAGES.beforeKitchen,
+    afterImage: USER_STUDIO_MEDIA.sageTeaCounter,
     beforeCaption: 'Raw masonry & exposed utilities',
-    afterCaption: 'Conceptual modular stone kitchen',
+    afterCaption: 'Sage counter & backlit brick finish',
   },
   {
-    id: 'complete-home',
-    label: 'Complete Home Transformation',
-    title: 'From Blank Architectural Canvas to Cohesive Residence',
+    id: 'lounge',
+    label: 'Commercial Lounge',
+    title: 'From Unfinished Shell to Olive & Stone Reception Sanctuary',
     subtitle:
-      'Illustrative demo comparison showing holistic material continuity from limewash arches to limestone flooring.',
-    beforeImage: STUDIO_IMAGES.beforeLiving,
-    afterImage: STUDIO_IMAGES.atelierDining,
-    beforeCaption: 'Unfurnished residence shell',
-    afterCaption: 'Conceptual full-home pavilion',
+      'Illustrative comparison showing acoustic full-height drapery, tailored olive seating, and indirect ceiling cove lighting.',
+    beforeImage: SHELL_BEFORE_IMAGES.beforeLiving,
+    afterImage: USER_STUDIO_MEDIA.oliveReceptionLounge,
+    beforeCaption: 'Unfurnished commercial shell',
+    afterCaption: 'Olive lounge & stone masonry finish',
   },
 ];
 
@@ -329,37 +501,37 @@ export const DESIGN_PROCESS_STEPS: ProcessStep[] = [
     number: '01',
     title: 'Initial Consultation',
     description:
-      'An introductory conversation to understand your space, timeline, functional priorities, and aesthetic aspirations.',
+      'An introductory meeting in our Gandhinagar studio or on-site to understand your plot, spatial needs, and aspirations.',
   },
   {
     number: '02',
     title: 'Understanding Your Vision',
     description:
-      'Exploring lifestyle habits, spatial mood preferences, and practical requirements so every decision feels personal.',
+      'Exploring lifestyle rhythms, natural light orientation, and material sensibilities so every choice feels personal.',
   },
   {
     number: '03',
     title: 'Space Planning & Concepts',
     description:
-      'Developing thoughtful furniture layouts, circulation flow, and foundational architectural zoning concepts.',
+      'Structuring multi-level floor zoning, furniture circulation, and architectural massing with clarity.',
   },
   {
     number: '04',
     title: 'Material & Design Selection',
     description:
-      'Curating natural stones, veneers, fabrics, hardware, and lighting fixtures that harmonize in tone and texture.',
+      'Curating wire-cut bricks, mineral plasters, timber veneers, sage laminates, and warm lighting fixtures.',
   },
   {
     number: '05',
     title: 'Design Development & Visualization',
     description:
-      'Refining proportions, joinery details, and 3D interior perspectives so the atmosphere is clear before execution.',
+      'Crafting photorealistic 3D interior perspectives, elevation studies, and VR walkthroughs before execution.',
   },
   {
     number: '06',
     title: 'Final Design Presentation',
     description:
-      'Delivering a comprehensive, cohesive design package ready to guide your project forward with clarity.',
+      'Delivering coordinated architectural and interior presentation boards ready to guide site implementation.',
   },
 ];
 
@@ -374,37 +546,37 @@ export const STUDIO_VALUES: StudioValue[] = [
     number: '01',
     title: 'Thoughtful Design Approach',
     description:
-      'Every architectural line and surface transition is considered for calm proportion, longevity, and quiet elegance.',
+      'Every architectural line, brick course, and shadow gap is considered for proportion, daylight, and enduring calm.',
   },
   {
     number: '02',
     title: 'Personalized Design Concepts',
     description:
-      'Interiors shaped around the people who inhabit them—never copy-pasted formulas or fleeting decorative trends.',
+      'Spaces shaped around the people who inhabit them—never copy-pasted templates or fleeting visual clutter.',
   },
   {
     number: '03',
     title: 'Functional Space Planning',
     description:
-      'Beauty works hand in hand with comfort, storage intelligence, natural light flow, and effortless movement.',
+      'Multi-level circulation, storage clarity, and climate-responsive jaali screens work seamlessly with beauty.',
   },
   {
     number: '04',
     title: 'Attention to Detail',
     description:
-      'From shadow gaps and stone veining to warm luminaire color temperatures, small refinements define the experience.',
+      'From stair stringer geometry and cove grazing to hardware alignment, small refinements elevate the whole space.',
   },
   {
     number: '05',
     title: 'Aesthetic Excellence',
     description:
-      'A disciplined curation of organic materials, muted earthy palettes, and tactile finishes that age gracefully.',
+      'An honest material palette of clay brick, warm sage, smoked timber, and lime plaster that ages with grace.',
   },
   {
     number: '06',
     title: 'Client-Focused Communication',
     description:
-      'Clear, responsive dialogue at every stage so design choices remain transparent, collaborative, and enjoyable.',
+      'Clear 3D visualizations, exploded floor studies, and transparent studio dialogue at every milestone.',
   },
 ];
 
@@ -439,26 +611,26 @@ export const CONSULTATION_TYPES = [
 export const INSTAGRAM_GALLERY = [
   {
     id: 'ig-1',
-    image: STUDIO_IMAGES.heroLiving,
-    caption: 'Warm travertine & curved boucle living composition',
-    category: 'Living Concept',
+    image: USER_STUDIO_MEDIA.sageLivingMediaWall,
+    caption: 'Sage olive media unit & vertical matte louvers',
+    category: 'Living Room',
   },
   {
     id: 'ig-2',
-    image: STUDIO_IMAGES.bedroom,
-    caption: 'Fluted walnut & alabaster lighting study',
-    category: 'Bedroom Suite',
+    image: USER_STUDIO_MEDIA.sageTeaCounter,
+    caption: 'Backlit stone masonry & monolithic sage island',
+    category: 'Dining & Kitchen',
   },
   {
     id: 'ig-3',
-    image: STUDIO_IMAGES.afterKitchen,
-    caption: 'Bookmatched Calacatta island & matte taupe joinery',
-    category: 'Modular Kitchen',
+    image: USER_STUDIO_MEDIA.brickUrbanFacade,
+    caption: 'Exposed brick elevation with recessed balconies',
+    category: 'Architecture',
   },
   {
     id: 'ig-4',
-    image: STUDIO_IMAGES.atelierDining,
-    caption: 'Sculptural limestone dining & backlit plaster niche',
-    category: 'Dining Pavilion',
+    image: USER_STUDIO_MEDIA.brickLoungeCognac,
+    caption: 'Sunlit terracotta masonry & tailored lounge',
+    category: 'Interior Study',
   },
 ] as const;

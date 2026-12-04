@@ -1,12 +1,12 @@
-import {useEffect, useMemo, useState} from 'react';
+import {memo, useEffect, useMemo, useState} from 'react';
 import {motion} from 'motion/react';
 import {Calendar, Clock, ExternalLink, MessageCircle} from 'lucide-react';
 import {
-  CONSULTATION_TYPES,
   STUDIO_HOURS,
   STUDIO_INFO,
   SUGGESTED_TIME_SLOTS,
 } from '../data/studioData';
+import {useLanguage} from '../i18n/LanguageContext';
 
 interface ConsultationSectionProps {
   preselectedTopic: string;
@@ -33,20 +33,18 @@ function isSundayIso(iso: string): boolean {
   return localDate.getDay() === 0;
 }
 
-function getUpcomingOpenDays(count: number): OpenDayOption[] {
+function getUpcomingOpenDays(count: number, locale: string): OpenDayOption[] {
   const days: OpenDayOption[] = [];
   const cursor = new Date();
   cursor.setHours(0, 0, 0, 0);
-
-  // Start from tomorrow so slots are always upcoming
   cursor.setDate(cursor.getDate() + 1);
 
   while (days.length < count) {
     if (cursor.getDay() !== 0) {
       days.push({
         iso: formatIsoLocal(cursor),
-        weekday: cursor.toLocaleDateString('en-IN', {weekday: 'short'}),
-        dayLabel: cursor.toLocaleDateString('en-IN', {day: 'numeric', month: 'short'}),
+        weekday: cursor.toLocaleDateString(locale, {weekday: 'short'}),
+        dayLabel: cursor.toLocaleDateString(locale, {day: 'numeric', month: 'short'}),
       });
     }
     cursor.setDate(cursor.getDate() + 1);
@@ -54,13 +52,17 @@ function getUpcomingOpenDays(count: number): OpenDayOption[] {
   return days;
 }
 
-export function ConsultationSection({preselectedTopic}: ConsultationSectionProps) {
-  const upcomingDays = useMemo(() => getUpcomingOpenDays(6), []);
+export const ConsultationSection = memo(function ConsultationSection({
+  preselectedTopic,
+}: ConsultationSectionProps) {
+  const {language, t} = useLanguage();
+  const locale = language === 'gu' ? 'gu-IN' : language === 'hi' ? 'hi-IN' : 'en-IN';
+  const upcomingDays = useMemo(() => getUpcomingOpenDays(6, locale), [locale]);
   const minDateIso = upcomingDays[0]?.iso ?? '';
 
   const [selectedDate, setSelectedDate] = useState<string>(upcomingDays[0]?.iso ?? '');
   const [selectedSlot, setSelectedSlot] = useState<string>(SUGGESTED_TIME_SLOTS[0]);
-  const [consultationType, setConsultationType] = useState<string>(CONSULTATION_TYPES[0]);
+  const [consultationTypeIndex, setConsultationTypeIndex] = useState<number>(0);
   const [customerName, setCustomerName] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [requirements, setRequirements] = useState('');
@@ -69,21 +71,25 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
   const [formError, setFormError] = useState('');
   const [preparedUrl, setPreparedUrl] = useState('');
 
+  const consultationType =
+    t.consultation.consultationTypes[consultationTypeIndex] ||
+    t.consultation.consultationTypes[0];
+
   useEffect(() => {
     if (preselectedTopic) {
       setRequirements((prev) => {
-        const prefix = `Interested in: ${preselectedTopic}. `;
-        if (prev.startsWith(prefix)) return prev;
+        const prefix = `${t.consultation.interestedPrefix} ${preselectedTopic}. `;
+        if (prev.includes(preselectedTopic)) return prev;
         return `${prefix}${prev}`.trim();
       });
       setPreparedUrl('');
     }
-  }, [preselectedTopic]);
+  }, [preselectedTopic, t.consultation.interestedPrefix]);
 
   const handleDateChange = (iso: string) => {
     setPreparedUrl('');
     if (isSundayIso(iso)) {
-      setDateError('The studio is closed on Sundays. Please select a day from Monday to Saturday.');
+      setDateError(t.consultation.sundayError);
       setSelectedDate('');
       return;
     }
@@ -96,18 +102,18 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
     setFormError('');
 
     if (!selectedDate || isSundayIso(selectedDate)) {
-      setFormError('Please select a preferred date between Monday and Saturday.');
+      setFormError(t.consultation.validationDate);
       return;
     }
 
     if (!customerName.trim()) {
-      setFormError('Please enter your full name.');
+      setFormError(t.consultation.validationName);
       return;
     }
 
     const digitsOnly = phoneNumber.replace(/\D/g, '');
     if (digitsOnly.length < 8) {
-      setFormError('Please enter a valid contact phone number.');
+      setFormError(t.consultation.validationPhone);
       return;
     }
 
@@ -148,7 +154,7 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
   return (
     <section
       id="consultation"
-      className="border-b border-[#171513]/10 bg-[#F1ECE3]/70 py-20 sm:py-28 lg:py-32"
+      className="section-cv border-b border-[#171513]/10 bg-[#F1ECE3]/70 py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
@@ -158,18 +164,17 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
             whileInView={{opacity: 1, y: 0}}
             viewport={{once: true, amount: 0.2}}
             transition={{duration: 0.7, ease: [0.16, 1, 0.3, 1]}}
-            className="flex flex-col justify-between lg:col-span-5"
+            className="flex min-w-0 flex-col justify-between lg:col-span-5"
           >
             <div>
-              <p className="text-xs font-medium tracking-[0.2em] text-[#9E7B42] uppercase">
-                Studio Appointment Request
+              <p className="text-xs font-medium tracking-[0.18em] text-[#9E7B42] uppercase">
+                {t.consultation.kicker}
               </p>
-              <h2 className="font-editorial text-balance mt-4 text-[clamp(2rem,3.4vw,3.1rem)] font-normal leading-[1.1] tracking-tight text-[#171513]">
-                LET&apos;S DESIGN YOUR DREAM SPACE
+              <h2 className="font-editorial text-balance mt-4 text-[clamp(1.95rem,3.3vw,3.05rem)] font-normal leading-[1.12] tracking-tight text-[#171513]">
+                {t.consultation.heading}
               </h2>
               <p className="mt-5 text-base leading-relaxed text-[#26221E]">
-                Schedule a consultation with Paryavas Design Studio and take the first step
-                towards transforming your space.
+                {t.consultation.subtitle}
               </p>
 
               {/* Studio Working Hours */}
@@ -177,7 +182,7 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
                 <div className="flex items-center gap-2.5 border-b border-[#171513]/10 pb-4">
                   <Clock className="h-4 w-4 text-[#9E7B42]" />
                   <h3 className="font-editorial text-2xl font-medium text-[#171513]">
-                    Studio Working Hours
+                    {t.consultation.hoursTitle}
                   </h3>
                 </div>
 
@@ -187,7 +192,9 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
                       key={item.day}
                       className="flex items-center justify-between gap-4 py-2.5"
                     >
-                      <dt className="font-medium text-[#26221E]">{item.day}</dt>
+                      <dt className="font-medium text-[#26221E]">
+                        {t.consultation.days[item.day] || item.day}
+                      </dt>
                       <dd
                         className={`tabular-nums ${
                           item.closed
@@ -195,7 +202,7 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
                             : 'text-[#615B53]'
                         }`}
                       >
-                        {item.hours}
+                        {item.closed ? t.consultation.closedLabel : item.hours}
                       </dd>
                     </div>
                   ))}
@@ -204,9 +211,7 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
             </div>
 
             <p className="mt-6 text-xs leading-relaxed text-[#615B53]">
-              Note: Time slots shown here are suggested consultation windows, not live
-              real-time calendar availability. Every request is submitted via WhatsApp and
-              confirmed directly by Paryavas Design Studio.
+              {t.consultation.hoursDisclaimer}
             </p>
           </motion.div>
 
@@ -216,23 +221,25 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
             whileInView={{opacity: 1, y: 0}}
             viewport={{once: true, amount: 0.15}}
             transition={{duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1]}}
-            className="lg:col-span-7"
+            className="min-w-0 lg:col-span-7"
           >
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-sm border border-[#171513]/12 bg-[#F9F6F1] p-6 sm:p-9"
+              className="rounded-sm border border-[#171513]/12 bg-[#F9F6F1] p-5 sm:p-9"
             >
               {/* Preferred Date Selection (Sunday excluded) */}
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label
                     htmlFor="consultation-date"
-                    className="text-xs font-semibold tracking-[0.14em] text-[#171513] uppercase"
+                    className="text-xs font-semibold tracking-[0.12em] text-[#171513] uppercase"
                   >
-                    1. Select Preferred Date (Mon – Sat)
+                    {t.consultation.step1Label}
                   </label>
-                  <span className="text-xs text-[#615B53]">Sundays closed</span>
+                  <span className="text-xs text-[#615B53]">
+                    {t.consultation.sundaysClosedHint}
+                  </span>
                 </div>
 
                 <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
@@ -260,8 +267,8 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
                   })}
                 </div>
 
-                <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
-                  <div className="relative flex-1">
+                <div className="mt-3 flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center">
+                  <div className="relative min-w-0 flex-1">
                     <Calendar className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#615B53]" />
                     <input
                       id="consultation-date"
@@ -269,7 +276,7 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
                       min={minDateIso}
                       value={selectedDate}
                       onChange={(e) => handleDateChange(e.target.value)}
-                      className="tabular-nums min-h-[44px] w-full rounded-sm border border-[#171513]/15 bg-white py-2.5 pr-3.5 pl-10 text-sm text-[#171513] focus:border-[#9E7B42] focus:outline-none"
+                      className="tabular-nums min-h-[44px] w-full min-w-0 rounded-sm border border-[#171513]/15 bg-white py-2.5 pr-3.5 pl-10 text-base text-[#171513] focus:border-[#9E7B42] focus:outline-none sm:text-sm"
                     />
                   </div>
                 </div>
@@ -283,8 +290,8 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
 
               {/* Suggested Consultation Time Slots */}
               <div className="mt-7">
-                <p className="text-xs font-semibold tracking-[0.14em] text-[#171513] uppercase">
-                  2. Select Suggested Consultation Time
+                <p className="text-xs font-semibold tracking-[0.12em] text-[#171513] uppercase">
+                  {t.consultation.step2Label}
                 </p>
                 <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
                   {SUGGESTED_TIME_SLOTS.map((slot) => {
@@ -312,18 +319,18 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
 
               {/* Consultation Type */}
               <div className="mt-7">
-                <p className="text-xs font-semibold tracking-[0.14em] text-[#171513] uppercase">
-                  3. Consultation Type
+                <p className="text-xs font-semibold tracking-[0.12em] text-[#171513] uppercase">
+                  {t.consultation.step3Label}
                 </p>
                 <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                  {CONSULTATION_TYPES.map((type) => {
-                    const active = consultationType === type;
+                  {t.consultation.consultationTypes.map((type, idx) => {
+                    const active = consultationTypeIndex === idx;
                     return (
                       <button
                         key={type}
                         type="button"
                         onClick={() => {
-                          setConsultationType(type);
+                          setConsultationTypeIndex(idx);
                           setPreparedUrl('');
                         }}
                         className={`min-h-[44px] rounded-sm border px-3.5 py-2 text-left text-xs font-medium leading-snug transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7B42] ${
@@ -344,42 +351,42 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
                 <div>
                   <label
                     htmlFor="booking-name"
-                    className="block text-xs font-semibold tracking-[0.14em] text-[#171513] uppercase"
+                    className="block text-xs font-semibold tracking-[0.12em] text-[#171513] uppercase"
                   >
-                    Your Name
+                    {t.consultation.nameLabel}
                   </label>
                   <input
                     id="booking-name"
                     type="text"
                     required
-                    placeholder="Full name"
+                    placeholder={t.consultation.namePlaceholder}
                     value={customerName}
                     onChange={(e) => {
                       setCustomerName(e.target.value);
                       setPreparedUrl('');
                     }}
-                    className="mt-2 min-h-[44px] w-full rounded-sm border border-[#171513]/15 bg-white px-3.5 py-2.5 text-sm text-[#171513] placeholder:text-[#615B53]/60 focus:border-[#9E7B42] focus:outline-none"
+                    className="mt-2 min-h-[44px] w-full rounded-sm border border-[#171513]/15 bg-white px-3.5 py-2.5 text-base text-[#171513] placeholder:text-[#615B53]/60 focus:border-[#9E7B42] focus:outline-none sm:text-sm"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="booking-phone"
-                    className="block text-xs font-semibold tracking-[0.14em] text-[#171513] uppercase"
+                    className="block text-xs font-semibold tracking-[0.12em] text-[#171513] uppercase"
                   >
-                    Phone Number
+                    {t.consultation.phoneLabel}
                   </label>
                   <input
                     id="booking-phone"
                     type="tel"
                     required
-                    placeholder="+91 98XXX XXXXX"
+                    placeholder={t.consultation.phonePlaceholder}
                     value={phoneNumber}
                     onChange={(e) => {
                       setPhoneNumber(e.target.value);
                       setPreparedUrl('');
                     }}
-                    className="tabular-nums mt-2 min-h-[44px] w-full rounded-sm border border-[#171513]/15 bg-white px-3.5 py-2.5 text-sm text-[#171513] placeholder:text-[#615B53]/60 focus:border-[#9E7B42] focus:outline-none"
+                    className="tabular-nums mt-2 min-h-[44px] w-full rounded-sm border border-[#171513]/15 bg-white px-3.5 py-2.5 text-base text-[#171513] placeholder:text-[#615B53]/60 focus:border-[#9E7B42] focus:outline-none sm:text-sm"
                   />
                 </div>
               </div>
@@ -387,20 +394,20 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
               <div className="mt-5">
                 <label
                   htmlFor="booking-requirements"
-                  className="block text-xs font-semibold tracking-[0.14em] text-[#171513] uppercase"
+                  className="block text-xs font-semibold tracking-[0.12em] text-[#171513] uppercase"
                 >
-                  Project Requirements
+                  {t.consultation.requirementsLabel}
                 </label>
                 <textarea
                   id="booking-requirements"
                   rows={3}
-                  placeholder="Share property type (residence, villa, kitchen, commercial office), approximate area, and timeline..."
+                  placeholder={t.consultation.requirementsPlaceholder}
                   value={requirements}
                   onChange={(e) => {
                     setRequirements(e.target.value);
                     setPreparedUrl('');
                   }}
-                  className="mt-2 w-full rounded-sm border border-[#171513]/15 bg-white px-3.5 py-2.5 text-sm text-[#171513] placeholder:text-[#615B53]/60 focus:border-[#9E7B42] focus:outline-none"
+                  className="mt-2 w-full rounded-sm border border-[#171513]/15 bg-white px-3.5 py-2.5 text-base text-[#171513] placeholder:text-[#615B53]/60 focus:border-[#9E7B42] focus:outline-none sm:text-sm"
                 />
               </div>
 
@@ -413,25 +420,22 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <button
                   type="submit"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-sm bg-[#171513] px-7 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#F9F6F1] uppercase whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#9E7B42] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7B42]"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-sm bg-[#171513] px-5 py-3.5 text-center text-xs font-semibold tracking-[0.1em] text-[#F9F6F1] uppercase transition-colors duration-200 hover:bg-[#9E7B42] sm:w-auto sm:shrink-0 sm:px-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7B42]"
                 >
-                  <MessageCircle className="h-4 w-4" />
-                  <span>Request via WhatsApp</span>
+                  <MessageCircle className="h-4 w-4 shrink-0" />
+                  <span>{t.consultation.submitBtn}</span>
                 </button>
 
                 <span className="text-xs text-[#615B53]">
-                  Studio confirmation sent via WhatsApp or call.
+                  {t.consultation.confirmationNote}
                 </span>
               </div>
 
               {preparedUrl && (
                 <div className="mt-5 rounded-sm border border-[#9E7B42]/40 bg-[#F1ECE3] p-4 text-sm text-[#171513]">
-                  <p className="font-medium">
-                    Your consultation request has been formatted for WhatsApp.
-                  </p>
+                  <p className="font-medium">{t.consultation.readyTitle}</p>
                   <p className="mt-1 text-xs text-[#615B53]">
-                    Please send the pre-filled message in WhatsApp so the studio can confirm
-                    your requested time slot.
+                    {t.consultation.readySubtitle}
                   </p>
                   <a
                     href={preparedUrl}
@@ -439,7 +443,7 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
                     rel="noopener noreferrer"
                     className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.1em] text-[#9E7B42] uppercase underline-offset-4 hover:underline"
                   >
-                    <span>Open Pre-Filled WhatsApp Message</span>
+                    <span>{t.consultation.readyLink}</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 </div>
@@ -450,4 +454,4 @@ export function ConsultationSection({preselectedTopic}: ConsultationSectionProps
       </div>
     </section>
   );
-}
+});
