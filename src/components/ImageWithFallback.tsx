@@ -13,6 +13,7 @@ const OPTIMIZED_AISTUDIO_IDS = new Set([
   'image_3f73bb51',
   'image_4d24f8c6',
   'image_5b2e142b',
+  'image_6fb1dcf5',
   'image_9609bdc2',
   'image_a6d39247',
   'image_b3ead86b',

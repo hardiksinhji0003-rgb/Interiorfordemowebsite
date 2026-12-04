@@ -9,16 +9,29 @@ import {
 } from 'react';
 import type {LanguageCode, TranslationBundle} from './types';
 import {EN_TRANSLATIONS} from './translations/en';
-import {GU_TRANSLATIONS} from './translations/gu';
-import {HI_TRANSLATIONS} from './translations/hi';
 
 const STORAGE_KEY = 'paryavas_lang';
 
-const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
+const loadedBundles: Partial<Record<LanguageCode, TranslationBundle>> = {
   en: EN_TRANSLATIONS,
-  gu: GU_TRANSLATIONS,
-  hi: HI_TRANSLATIONS,
 };
+
+async function loadTranslationBundle(lang: LanguageCode): Promise<TranslationBundle> {
+  if (loadedBundles[lang]) {
+    return loadedBundles[lang] as TranslationBundle;
+  }
+  if (lang === 'gu') {
+    const mod = await import('./translations/gu');
+    loadedBundles.gu = mod.GU_TRANSLATIONS;
+    return mod.GU_TRANSLATIONS;
+  }
+  if (lang === 'hi') {
+    const mod = await import('./translations/hi');
+    loadedBundles.hi = mod.HI_TRANSLATIONS;
+    return mod.HI_TRANSLATIONS;
+  }
+  return EN_TRANSLATIONS;
+}
 
 function readInitialLanguage(): LanguageCode {
   try {
@@ -42,17 +55,42 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({children}: {children: ReactNode}) {
   const [language, setLanguageState] = useState<LanguageCode>(readInitialLanguage);
+  const [bundle, setBundle] = useState<TranslationBundle>(
+    () => loadedBundles[language] || EN_TRANSLATIONS,
+  );
 
   useEffect(() => {
+    let cancelled = false;
     document.documentElement.lang = language;
     try {
       window.localStorage.setItem(STORAGE_KEY, language);
     } catch {
       // Ignore storage write errors
     }
+
+    if (loadedBundles[language]) {
+      setBundle(loadedBundles[language] as TranslationBundle);
+    } else {
+      void loadTranslationBundle(language).then((nextBundle) => {
+        if (!cancelled) {
+          setBundle(nextBundle);
+        }
+      });
+    }
+
+    return () => {
+      cancelled = true;
+    };
   }, [language]);
 
   const setLanguage = useCallback((lang: LanguageCode) => {
+    if (!loadedBundles[lang]) {
+      void loadTranslationBundle(lang).then((nextBundle) => {
+        loadedBundles[lang] = nextBundle;
+        setLanguageState(lang);
+      });
+      return;
+    }
     setLanguageState(lang);
   }, []);
 
@@ -60,9 +98,9 @@ export function LanguageProvider({children}: {children: ReactNode}) {
     () => ({
       language,
       setLanguage,
-      t: TRANSLATIONS[language],
+      t: bundle,
     }),
-    [language, setLanguage],
+    [language, setLanguage, bundle],
   );
 
   return (

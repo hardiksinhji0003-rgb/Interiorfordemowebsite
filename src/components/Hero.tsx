@@ -45,12 +45,28 @@ export const Hero = memo(function Hero() {
   }, []);
 
   useEffect(() => {
+    const prefetchSlides = () => {
+      const secondaryWebPs = [
+        '/assets/aistudio/opt/image_db8f1dd2.webp',
+        '/assets/aistudio/opt/image_3799734c.webp',
+      ];
+      for (const url of secondaryWebPs) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = url;
+      }
+    };
+
+    const idleTimer = globalThis.setTimeout(prefetchSlides, 900);
     const timer = window.setInterval(() => {
       if (!document.hidden && isVisibleRef.current) {
         setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
       }
     }, 5500);
-    return () => window.clearInterval(timer);
+    return () => {
+      globalThis.clearTimeout(idleTimer);
+      window.clearInterval(timer);
+    };
   }, []);
 
   const {scrollYProgress} = useScroll({

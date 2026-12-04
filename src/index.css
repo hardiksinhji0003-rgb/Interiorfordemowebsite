@@ -93,10 +93,9 @@
   text-wrap: balance;
 }
 
-/* Skip off-screen layout/paint for below-the-fold sections while preserving scroll height */
+/* Isolate layout/style recalculation per section without scrollbar-jump hitches */
 .section-cv {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 760px;
+  contain: layout style;
 }
 
 /* Smooth GPU-composited continuous floating animations (10-14px travel, 3.8-4.8s) */
@@ -122,17 +121,17 @@
 
 .animate-float-hero {
   animation: floatGentle 4.8s ease-in-out infinite;
-  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .animate-float-diagram {
   animation: floatGentle 4.2s ease-in-out 0.4s infinite;
-  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .animate-float-card {
   animation: floatGentleBalanced var(--float-duration, 4s) ease-in-out var(--float-delay, 0s) infinite;
-  will-change: transform;
+  backface-visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -60,10 +60,10 @@ export const Navbar = memo(function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 right-0 left-0 z-50 transition-[background-color,border-color,color,box-shadow] duration-200 ${
         isSolid
-          ? 'border-b border-[#171513]/10 bg-[#F9F6F1]/92 text-[#171513] shadow-[0_10px_30px_rgba(23,21,19,0.06)] backdrop-blur-xl'
-          : 'border-b border-[#C7A66B]/20 bg-gradient-to-b from-[#12100E]/80 via-[#12100E]/45 to-transparent text-[#F9F6F1] backdrop-blur-[2px]'
+          ? 'border-b border-[#171513]/10 bg-[#F9F6F1]/96 text-[#171513] shadow-[0_8px_24px_rgba(23,21,19,0.06)] backdrop-blur-sm'
+          : 'border-b border-[#C7A66B]/20 bg-gradient-to-b from-[#12100E]/82 via-[#12100E]/45 to-transparent text-[#F9F6F1]'
       }`}
     >
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-2 px-3.5 sm:h-20 sm:gap-4 sm:px-6 lg:gap-5 lg:px-8 xl:gap-8 xl:px-12">
